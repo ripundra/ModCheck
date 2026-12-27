@@ -79,6 +79,14 @@ public class MainActivity extends Activity {
         ScrollView scrollView = new ScrollView(this);
         scrollView.setFillViewport(true);
         scrollView.setBackgroundColor(BG);
+        scrollView.setOnApplyWindowInsetsListener((view, insets) -> {
+            view.setPadding(
+                    insets.getSystemWindowInsetLeft(),
+                    insets.getSystemWindowInsetTop(),
+                    insets.getSystemWindowInsetRight(),
+                    insets.getSystemWindowInsetBottom());
+            return insets.consumeSystemWindowInsets();
+        });
 
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
@@ -320,7 +328,7 @@ public class MainActivity extends Activity {
             registerTorchCallback();
 
             brightnessSeekBar.setEnabled(strengthControlAvailable);
-            brightnessSeekBar.setProgress(strengthControlAvailable ? 100 : 100);
+            brightnessSeekBar.setProgress(100);
             brightnessNote.setText(strengthControlAvailable
                     ? "Изменения применяются сразу, даже когда фонарик включён"
                     : "На этой вспышке доступно только включение и выключение");
